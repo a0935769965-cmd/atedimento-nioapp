@@ -4,211 +4,755 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Macchi - Alianças e Joias para Eternizar Momentos</title>
-    <meta name="description" content="Macchi - Alianças de ouro, prata e moissanite. Kits alianças + anel solitário, joias para eternizar o seu 'sim'. Frete grátis para todo o Brasil.">
-    <meta name="keywords" content="alianças, joias, anel solitário, ouro 18k, prata 950, moissanite, macchi">
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="description" content="Macchi - Alianças de ouro, prata e moissanite. Kits alianças + anel solitário. Frete grátis para todo o Brasil.">
+    <meta name="keywords" content="alianças, joias, anel solitário, ouro 18k, prata 950, macchi">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #b8860b;
+            --primary-dark: #8b6508;
+            --secondary: #1a1a1a;
+            --text: #333;
+            --text-light: #666;
+            --bg-alt: #f9f7f4;
+            --border: #e5e5e5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .display-font {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            background: var(--secondary);
+            color: #fff;
+            text-align: center;
+            padding: 8px 10px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: #fff !important;
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+
+        .navbar-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: var(--secondary) !important;
+        }
+
+        .navbar-brand span { color: var(--primary); }
+
+        .navbar-nav .nav-link {
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text) !important;
+            margin: 0 10px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--primary) !important;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            width: 100%;
+        }
+
+        .header-icon {
+            color: var(--text);
+            font-size: 20px;
+            margin-left: 15px;
+            transition: color 0.3s;
+        }
+
+        .header-icon:hover { color: var(--primary); }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(184,134,11,0.15) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #ccc;
+            letter-spacing: 1.5px;
+            margin-bottom: 35px;
+        }
+
+        .btn-gold {
+            background: var(--primary);
+            color: #fff;
+            padding: 14px 45px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 13px;
+            border: none;
+            border-radius: 4px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-gold:hover {
+            background: var(--primary-dark);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(184,134,11,0.4);
+        }
+
+        .btn-outline-gold {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 13px 40px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 13px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline-gold:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .section-title .divider {
+            width: 60px;
+            height: 2px;
+            background: var(--primary);
+            margin: 0 auto;
+        }
+
+        /* ===== CATEGORIAS ===== */
+        .category-card {
+            height: 280px;
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-end;
+            padding: 30px;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.1) 60%);
+            transition: all 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            color: #fff;
+        }
+
+        .category-card:hover::before {
+            background: linear-gradient(to top, rgba(184,134,11,0.85) 0%, rgba(0,0,0,0.2) 70%);
+        }
+
+        .category-card h3 {
+            position: relative;
+            z-index: 1;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .cat-1 { background-image: url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800&q=80'); }
+        .cat-2 { background-image: url('https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&q=80'); }
+        .cat-3 { background-image: url('https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=800&q=80'); }
+        .cat-4 { background-image: url('https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=800&q=80'); }
+
+        /* ===== PRODUTOS ===== */
+        .product-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            border: 1px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            border-color: var(--primary);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: #fff;
+            padding: 5px 14px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 20px;
+            z-index: 2;
+            font-weight: 500;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+
+        .product-info {
+            padding: 22px 20px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            color: var(--secondary);
+            text-transform: uppercase;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .price-old {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 0.85rem;
+        }
+
+        .price-current {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .price-pix {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 3px;
+        }
+
+        .price-installments {
+            color: var(--text-light);
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+
+        .btn-product {
+            background: var(--secondary);
+            color: #fff;
+            padding: 10px 30px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s;
+            border: none;
+        }
+
+        .btn-product:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* ===== LOCALIZAÇÃO ===== */
+        .location-section {
+            background: var(--bg-alt);
+        }
+
+        .location-info h3 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            color: var(--secondary);
+        }
+
+        .info-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 22px;
+            align-items: flex-start;
+        }
+
+        .info-item .icon {
+            font-size: 22px;
+            color: var(--primary);
+            min-width: 30px;
+            margin-top: 2px;
+        }
+
+        .info-item strong {
+            color: var(--secondary);
+            display: block;
+            margin-bottom: 4px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .info-item p {
+            color: var(--text-light);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .map-container {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            height: 100%;
+            min-height: 450px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            min-height: 450px;
+        }
+
+        /* ===== CONTATO ===== */
+        .contato-section {
+            background: var(--secondary);
+            color: #fff;
+            padding: 70px 0;
+            text-align: center;
+        }
+
+        .contato-section h2 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .contato-section p {
+            color: #aaa;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #111;
+            color: #ccc;
+            padding: 60px 0 25px;
+        }
+
+        footer h5 {
+            color: #fff;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+            font-weight: 500;
+        }
+
+        footer p, footer a {
+            color: #999;
+            font-size: 14px;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        footer a:hover { color: var(--primary); }
+
+        .footer-contact-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            align-items: flex-start;
+        }
+
+        .footer-contact-item i {
+            color: var(--primary);
+            font-size: 16px;
+            margin-top: 3px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #2a2a2a;
+            padding-top: 25px;
+            margin-top: 40px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .footer-bottom p { margin-bottom: 5px; }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 991px) {
+            .hero h1 { font-size: 2.5rem; }
+            .navbar-nav { padding-top: 15px; }
+            .navbar-nav .nav-link { margin: 5px 0; }
+            .header-icons-wrapper { margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border); }
+        }
+
+        @media (max-width: 576px) {
+            .hero { padding: 80px 0; }
+            .hero h1 { font-size: 1.9rem; letter-spacing: 2px; }
+            .hero p { font-size: 0.95rem; }
+            .section-title h2 { font-size: 1.8rem; }
+            .contato-section h2 { font-size: 1.8rem; }
+        }
+
+        /* Scroll suave */
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    </style>
 </head>
 <body>
 
 <!-- ===== TOP BAR ===== -->
 <div class="top-bar">
-    FRETE GRÁTIS PARA TODO O BRASIL • ATÉ 10X SEM JUROS • 15% OFF NO PIX
+    Frete grátis para todo o Brasil • Até 10x sem juros • 15% OFF no PIX
 </div>
 
-<!-- ===== HEADER ===== -->
-<header>
-    <div class="container header-main">
-        <a href="index.html" class="logo">MAC<span>CHI</span></a>
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">MAC<span>CHI</span></a>
 
-        <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-        <nav>
-            <ul>
-                <li><a href="index.html" class="active">Início</a></li>
-                <li><a href="#produtos">Produtos</a></li>
-                <li><a href="sobre.html">Sobre</a></li>
-                <li><a href="#localizacao">Localização</a></li>
-                <li><a href="#contato">Contato</a></li>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link active" href="#inicio">Início</a></li>
+                <li class="nav-item"><a class="nav-link" href="#produtos">Produtos</a></li>
+                <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+                <li class="nav-item"><a class="nav-link" href="#localizacao">Localização</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
             </ul>
-        </nav>
 
-        <div class="header-actions">
-            <a href="#" title="Buscar" aria-label="Buscar">🔍</a>
-            <a href="#" title="Minha Conta" aria-label="Minha Conta">👤</a>
-            <a href="#" title="Carrinho" aria-label="Carrinho">🛒</a>
+            <div class="header-icons-wrapper d-flex justify-content-center">
+                <a href="#" class="header-icon" title="Buscar"><i class="bi bi-search"></i></a>
+                <a href="#" class="header-icon" title="Minha Conta"><i class="bi bi-person"></i></a>
+                <a href="#" class="header-icon" title="Carrinho"><i class="bi bi-bag"></i></a>
+            </div>
         </div>
     </div>
-</header>
+</nav>
 
 <!-- ===== HERO ===== -->
-<section class="hero">
+<section class="hero" id="inicio">
     <div class="container hero-content">
         <h1>Para Eternizar o "Sim"</h1>
         <p>Alianças e joias exclusivas para momentos inesquecíveis</p>
-        <a href="#produtos" class="btn">Ver Coleção</a>
+        <a href="#produtos" class="btn-gold">
+            Ver Coleção <i class="bi bi-arrow-right ms-2"></i>
+        </a>
     </div>
 </section>
 
 <!-- ===== CATEGORIAS ===== -->
-<section class="section" id="categorias">
-    <div class="container">
+<section class="py-5" id="categorias">
+    <div class="container py-5">
         <div class="section-title">
             <h2>Coleções</h2>
+            <div class="divider"></div>
         </div>
-        <div class="categories-grid">
-            <a href="#produtos" class="category-card">
-                <h3>Kits Alianças + Solitário</h3>
-            </a>
-            <a href="#produtos" class="category-card">
-                <h3>Alianças Finas</h3>
-            </a>
-            <a href="#produtos" class="category-card">
-                <h3>Mais Vendidos</h3>
-            </a>
-            <a href="#produtos" class="category-card">
-                <h3>Macchi Lovers</h3>
-            </a>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-3">
+                <a href="#produtos" class="category-card cat-1">
+                    <h3>Kits Alianças + Solitário</h3>
+                </a>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <a href="#produtos" class="category-card cat-2">
+                    <h3>Alianças Finas</h3>
+                </a>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <a href="#produtos" class="category-card cat-3">
+                    <h3>Mais Vendidos</h3>
+                </a>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <a href="#produtos" class="category-card cat-4">
+                    <h3>Macchi Lovers</h3>
+                </a>
+            </div>
         </div>
     </div>
 </section>
 
 <!-- ===== PRODUTOS ===== -->
-<section class="section section-alt" id="produtos">
-    <div class="container">
+<section class="py-5" id="produtos" style="background: var(--bg-alt);">
+    <div class="container py-5">
         <div class="section-title">
             <h2>Mais Vendidos</h2>
+            <div class="divider"></div>
         </div>
 
-        <div class="products-grid">
+        <div class="row g-4">
 
             <!-- Produto 1 -->
-            <div class="product-card">
-                <span class="product-badge">20% OFF</span>
-                <div class="product-image">
-                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=80" alt="Kit Alianças + Anel Solitário" loading="lazy">
-                </div>
-                <div class="product-info">
-                    <h3>Kit Alianças + Anel Solitário</h3>
-                    <div class="product-price"><span class="old">R$ 589,00</span></div>
-                    <div class="product-price"><span class="current">R$ 500,65</span></div>
-                    <div class="product-pix">R$ 475,62 no PIX</div>
-                    <div class="product-installments">10x de R$ 50,07 sem juros</div>
-                    <a href="#" class="btn-product">Comprar</a>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="product-card">
+                    <span class="product-badge">20% OFF</span>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=80" alt="Kit Alianças + Anel Solitário">
+                    </div>
+                    <div class="product-info">
+                        <h3>Kit Alianças + Anel Solitário</h3>
+                        <div class="price-old">R$ 589,00</div>
+                        <div class="price-current">R$ 500,65</div>
+                        <div class="price-pix">R$ 475,62 no PIX</div>
+                        <div class="price-installments">10x de R$ 50,07 sem juros</div>
+                        <a href="#" class="btn-product">Comprar</a>
+                    </div>
                 </div>
             </div>
 
             <!-- Produto 2 -->
-            <div class="product-card">
-                <span class="product-badge">20% OFF</span>
-                <div class="product-image">
-                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=80" alt="Anel de Noivado Moissanite" loading="lazy">
-                </div>
-                <div class="product-info">
-                    <h3>Anel de Noivado Moissanite</h3>
-                    <div class="product-price"><span class="old">R$ 349,00</span></div>
-                    <div class="product-price"><span class="current">R$ 279,20</span></div>
-                    <div class="product-pix">R$ 265,24 no PIX</div>
-                    <div class="product-installments">6x de R$ 46,53 sem juros</div>
-                    <a href="#" class="btn-product">Comprar</a>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="product-card">
+                    <span class="product-badge">20% OFF</span>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=80" alt="Anel de Noivado Moissanite">
+                    </div>
+                    <div class="product-info">
+                        <h3>Anel de Noivado Moissanite</h3>
+                        <div class="price-old">R$ 349,00</div>
+                        <div class="price-current">R$ 279,20</div>
+                        <div class="price-pix">R$ 265,24 no PIX</div>
+                        <div class="price-installments">6x de R$ 46,53 sem juros</div>
+                        <a href="#" class="btn-product">Comprar</a>
+                    </div>
                 </div>
             </div>
 
             <!-- Produto 3 -->
-            <div class="product-card">
-                <span class="product-badge">15% OFF</span>
-                <div class="product-image">
-                    <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80" alt="Aliança Ouro 18k" loading="lazy">
-                </div>
-                <div class="product-info">
-                    <h3>Aliança Ouro 18k</h3>
-                    <div class="product-price"><span class="old">R$ 369,00</span></div>
-                    <div class="product-price"><span class="current">R$ 313,65</span></div>
-                    <div class="product-pix">R$ 297,97 no PIX</div>
-                    <div class="product-installments">6x de R$ 52,28 sem juros</div>
-                    <a href="#" class="btn-product">Comprar</a>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="product-card">
+                    <span class="product-badge">15% OFF</span>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80" alt="Aliança Ouro 18k">
+                    </div>
+                    <div class="product-info">
+                        <h3>Aliança Ouro 18k</h3>
+                        <div class="price-old">R$ 369,00</div>
+                        <div class="price-current">R$ 313,65</div>
+                        <div class="price-pix">R$ 297,97 no PIX</div>
+                        <div class="price-installments">6x de R$ 52,28 sem juros</div>
+                        <a href="#" class="btn-product">Comprar</a>
+                    </div>
                 </div>
             </div>
 
             <!-- Produto 4 -->
-            <div class="product-card">
-                <span class="product-badge">15% OFF</span>
-                <div class="product-image">
-                    <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=600&q=80" alt="Par de Alianças Prata 950" loading="lazy">
-                </div>
-                <div class="product-info">
-                    <h3>Par de Alianças Prata 950</h3>
-                    <div class="product-price"><span class="old">R$ 529,00</span></div>
-                    <div class="product-price"><span class="current">R$ 449,65</span></div>
-                    <div class="product-pix">R$ 427,17 no PIX</div>
-                    <div class="product-installments">9x de R$ 49,96 sem juros</div>
-                    <a href="#" class="btn-product">Comprar</a>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="product-card">
+                    <span class="product-badge">15% OFF</span>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=600&q=80" alt="Par de Alianças Prata 950">
+                    </div>
+                    <div class="product-info">
+                        <h3>Par de Alianças Prata 950</h3>
+                        <div class="price-old">R$ 529,00</div>
+                        <div class="price-current">R$ 449,65</div>
+                        <div class="price-pix">R$ 427,17 no PIX</div>
+                        <div class="price-installments">9x de R$ 49,96 sem juros</div>
+                        <a href="#" class="btn-product">Comprar</a>
+                    </div>
                 </div>
             </div>
 
             <!-- Produto 5 -->
-            <div class="product-card">
-                <span class="product-badge">15% OFF</span>
-                <div class="product-image">
-                    <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=600&q=80" alt="Aliança de Compromisso" loading="lazy">
-                </div>
-                <div class="product-info">
-                    <h3>Aliança de Compromisso</h3>
-                    <div class="product-price"><span class="old">R$ 448,00</span></div>
-                    <div class="product-price"><span class="current">R$ 380,80</span></div>
-                    <div class="product-pix">R$ 361,76 no PIX</div>
-                    <div class="product-installments">8x de R$ 47,60 sem juros</div>
-                    <a href="#" class="btn-product">Comprar</a>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="product-card">
+                    <span class="product-badge">15% OFF</span>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=600&q=80" alt="Aliança de Compromisso">
+                    </div>
+                    <div class="product-info">
+                        <h3>Aliança de Compromisso</h3>
+                        <div class="price-old">R$ 448,00</div>
+                        <div class="price-current">R$ 380,80</div>
+                        <div class="price-pix">R$ 361,76 no PIX</div>
+                        <div class="price-installments">8x de R$ 47,60 sem juros</div>
+                        <a href="#" class="btn-product">Comprar</a>
+                    </div>
                 </div>
             </div>
 
             <!-- Produto 6 -->
-            <div class="product-card">
-                <span class="product-badge">20% OFF</span>
-                <div class="product-image">
-                    <img src="https://images.unsplash.com/photo-1584302179602-e4c3d3fd629d?w=600&q=80" alt="Anel Solitário Ouro" loading="lazy">
-                </div>
-                <div class="product-info">
-                    <h3>Anel Solitário Ouro</h3>
-                    <div class="product-price"><span class="old">R$ 489,00</span></div>
-                    <div class="product-price"><span class="current">R$ 391,20</span></div>
-                    <div class="product-pix">R$ 371,64 no PIX</div>
-                    <div class="product-installments">8x de R$ 48,90 sem juros</div>
-                    <a href="#" class="btn-product">Comprar</a>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="product-card">
+                    <span class="product-badge">20% OFF</span>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1584302179602-e4c3d3fd629d?w=600&q=80" alt="Anel Solitário Ouro">
+                    </div>
+                    <div class="product-info">
+                        <h3>Anel Solitário Ouro</h3>
+                        <div class="price-old">R$ 489,00</div>
+                        <div class="price-current">R$ 391,20</div>
+                        <div class="price-pix">R$ 371,64 no PIX</div>
+                        <div class="price-installments">8x de R$ 48,90 sem juros</div>
+                        <a href="#" class="btn-product">Comprar</a>
+                    </div>
                 </div>
             </div>
 
             <!-- Produto 7 -->
-            <div class="product-card">
-                <span class="product-badge">15% OFF</span>
-                <div class="product-image">
-                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=80" alt="Aliança Diamantada" loading="lazy">
-                </div>
-                <div class="product-info">
-                    <h3>Aliança Diamantada</h3>
-                    <div class="product-price"><span class="old">R$ 729,00</span></div>
-                    <div class="product-price"><span class="current">R$ 619,65</span></div>
-                    <div class="product-pix">R$ 588,67 no PIX</div>
-                    <div class="product-installments">10x de R$ 61,97 sem juros</div>
-                    <a href="#" class="btn-product">Comprar</a>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="product-card">
+                    <span class="product-badge">15% OFF</span>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=80" alt="Aliança Diamantada">
+                    </div>
+                    <div class="product-info">
+                        <h3>Aliança Diamantada</h3>
+                        <div class="price-old">R$ 729,00</div>
+                        <div class="price-current">R$ 619,65</div>
+                        <div class="price-pix">R$ 588,67 no PIX</div>
+                        <div class="price-installments">10x de R$ 61,97 sem juros</div>
+                        <a href="#" class="btn-product">Comprar</a>
+                    </div>
                 </div>
             </div>
 
             <!-- Produto 8 -->
-            <div class="product-card">
-                <span class="product-badge">15% OFF</span>
-                <div class="product-image">
-                    <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=600&q=80" alt="Aliança Fina Ouro Branco" loading="lazy">
-                </div>
-                <div class="product-info">
-                    <h3>Aliança Fina Ouro Branco</h3>
-                    <div class="product-price"><span class="old">R$ 349,00</span></div>
-                    <div class="product-price"><span class="current">R$ 296,65</span></div>
-                    <div class="product-pix">R$ 281,82 no PIX</div>
-                    <div class="product-installments">6x de R$ 49,44 sem juros</div>
-                    <a href="#" class="btn-product">Comprar</a>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="product-card">
+                    <span class="product-badge">15% OFF</span>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=600&q=80" alt="Aliança Fina Ouro Branco">
+                    </div>
+                    <div class="product-info">
+                        <h3>Aliança Fina Ouro Branco</h3>
+                        <div class="price-old">R$ 349,00</div>
+                        <div class="price-current">R$ 296,65</div>
+                        <div class="price-pix">R$ 281,82 no PIX</div>
+                        <div class="price-installments">6x de R$ 49,44 sem juros</div>
+                        <a href="#" class="btn-product">Comprar</a>
+                    </div>
                 </div>
             </div>
 
@@ -216,72 +760,137 @@
     </div>
 </section>
 
-<!-- ===== LOCALIZAÇÃO ===== -->
-<section class="section location-section" id="localizacao">
-    <div class="container">
+<!-- ===== SOBRE ===== -->
+<section class="py-5" id="sobre">
+    <div class="container py-5">
         <div class="section-title">
-            <h2>Nossa Localização</h2>
+            <h2>Sobre a Macchi</h2>
+            <div class="divider"></div>
         </div>
 
-        <div class="location-grid">
+        <div class="row justify-content-center">
+            <div class="col-lg-9 text-center">
+                <p style="font-size: 1.15rem; color: var(--text-light); font-style: italic; margin-bottom: 30px;">
+                    "Cada joia Macchi é criada para eternizar um momento único na sua história."
+                </p>
+                <p style="color: var(--text-light); margin-bottom: 20px;">
+                    A Macchi nasceu do sonho de tornar momentos especiais ainda mais inesquecíveis.
+                    Oferecemos alianças e joias de alta qualidade a preços acessíveis, com design moderno
+                    e acabamento impecável. Cada peça é pensada para representar o amor, o compromisso
+                    e a união de quem escolhe eternizar seus sentimentos através de uma joia.
+                </p>
+                <p style="color: var(--text-light);">
+                    Nossa empresa, registrada como <strong>Alimac Artigos Para Presentes LTDA</strong>,
+                    atua desde 2021 oferecendo produtos cuidadosamente selecionados para noivos e casais apaixonados.
+                </p>
+            </div>
+        </div>
 
-            <div class="location-info">
-                <h3>Venha nos Visitar</h3>
-
-                <div class="info-item">
-                    <span class="icon">📍</span>
-                    <div>
-                        <strong>Endereço</strong>
-                        <p>Rua James Watt, 142<br>Jardim Edith<br>São Paulo - SP<br>CEP: 04576-050</p>
-                    </div>
+        <!-- Valores -->
+        <div class="row g-4 mt-4 justify-content-center">
+            <div class="col-6 col-md-3 text-center">
+                <div class="p-4" style="background: var(--bg-alt); border-radius: 8px; height: 100%;">
+                    <i class="bi bi-gem" style="font-size: 2.2rem; color: var(--primary);"></i>
+                    <h4 class="mt-3" style="font-size: 1rem; letter-spacing: 1.5px; text-transform: uppercase;">Qualidade</h4>
+                    <p style="font-size: 13px; color: var(--text-light); margin: 0;">Materiais selecionados e acabamento de excelência.</p>
                 </div>
-
-                <div class="info-item">
-                    <span class="icon">📞</span>
-                    <div>
-                        <strong>Telefone</strong>
-                        <p>(11) 5641-5044</p>
-                    </div>
+            </div>
+            <div class="col-6 col-md-3 text-center">
+                <div class="p-4" style="background: var(--bg-alt); border-radius: 8px; height: 100%;">
+                    <i class="bi bi-heart" style="font-size: 2.2rem; color: var(--primary);"></i>
+                    <h4 class="mt-3" style="font-size: 1rem; letter-spacing: 1.5px; text-transform: uppercase;">Amor</h4>
+                    <p style="font-size: 13px; color: var(--text-light); margin: 0;">Cada joia simboliza histórias de amor verdadeiras.</p>
                 </div>
-
-                <div class="info-item">
-                    <span class="icon">✉️</span>
-                    <div>
-                        <strong>E-mail</strong>
-                        <p>richardwilliam34.z45@gmail.com</p>
-                    </div>
+            </div>
+            <div class="col-6 col-md-3 text-center">
+                <div class="p-4" style="background: var(--bg-alt); border-radius: 8px; height: 100%;">
+                    <i class="bi bi-hand-thumbs-up" style="font-size: 2.2rem; color: var(--primary);"></i>
+                    <h4 class="mt-3" style="font-size: 1rem; letter-spacing: 1.5px; text-transform: uppercase;">Confiança</h4>
+                    <p style="font-size: 13px; color: var(--text-light); margin: 0;">Relacionamento transparente e satisfação garantida.</p>
                 </div>
-
-                <div class="info-item">
-                    <span class="icon">🏢</span>
-                    <div>
-                        <strong>Razão Social</strong>
-                        <p>Alimac Artigos Para Presentes LTDA<br>CNPJ: 42.465.271/0001-62</p>
-                    </div>
+            </div>
+            <div class="col-6 col-md-3 text-center">
+                <div class="p-4" style="background: var(--bg-alt); border-radius: 8px; height: 100%;">
+                    <i class="bi bi-stars" style="font-size: 2.2rem; color: var(--primary);"></i>
+                    <h4 class="mt-3" style="font-size: 1rem; letter-spacing: 1.5px; text-transform: uppercase;">Exclusividade</h4>
+                    <p style="font-size: 13px; color: var(--text-light); margin: 0;">Design diferenciado para momentos únicos.</p>
                 </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-                <div class="info-item">
-                    <span class="icon">🕐</span>
-                    <div>
-                        <strong>Horário de Atendimento</strong>
-                        <p>Segunda a Sexta: 9h às 18h<br>Sábado: 9h às 13h</p>
+<!-- ===== LOCALIZAÇÃO ===== -->
+<section class="py-5 location-section" id="localizacao">
+    <div class="container py-5">
+        <div class="section-title">
+            <h2>Nossa Localização</h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="row g-5 align-items-stretch">
+
+            <div class="col-lg-5">
+                <div class="location-info">
+                    <h3>Venha nos Visitar</h3>
+
+                    <div class="info-item">
+                        <i class="bi bi-geo-alt icon"></i>
+                        <div>
+                            <strong>Endereço</strong>
+                            <p>Rua James Watt, 142<br>Jardim Edith<br>São Paulo - SP<br>CEP: 04576-050</p>
+                        </div>
                     </div>
-                </div>
 
-                <a href="https://www.google.com/maps/search/?api=1&query=Rua+James+Watt+142+Jardim+Edith+São+Paulo+SP+04576-050" 
-                   target="_blank" rel="noopener" class="btn" style="margin-top: 20px;">
-                    Ver no Google Maps
-                </a>
+                    <div class="info-item">
+                        <i class="bi bi-telephone icon"></i>
+                        <div>
+                            <strong>Telefone</strong>
+                            <p>(11) 5641-5044</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="bi bi-envelope icon"></i>
+                        <div>
+                            <strong>E-mail</strong>
+                            <p>richardwilliam34.z45@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="bi bi-building icon"></i>
+                        <div>
+                            <strong>Razão Social</strong>
+                            <p>Alimac Artigos Para Presentes LTDA<br>CNPJ: 42.465.271/0001-62</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="bi bi-clock icon"></i>
+                        <div>
+                            <strong>Horário de Atendimento</strong>
+                            <p>Segunda a Sexta: 9h às 18h<br>Sábado: 9h às 13h</p>
+                        </div>
+                    </div>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Rua+James+Watt+142+Jardim+Edith+São+Paulo+SP+04576-050"
+                       target="_blank" rel="noopener" class="btn-gold mt-3">
+                        <i class="bi bi-map me-2"></i> Ver no Google Maps
+                    </a>
+                </div>
             </div>
 
-            <div class="map-container">
-                <iframe 
-                    src="https://www.google.com/maps?q=Rua+James+Watt,+142+-+Jardim+Edith,+S%C3%A3o+Paulo+-+SP,+04576-050&output=embed"
-                    allowfullscreen=""
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"
-                    title="Localização Macchi - Rua James Watt, 142">
-                </iframe>
+            <div class="col-lg-7">
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps?q=Rua+James+Watt,+142+-+Jardim+Edith,+S%C3%A3o+Paulo+-+SP,+04576-050&output=embed"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Localização Macchi - Rua James Watt, 142">
+                    </iframe>
+                </div>
             </div>
 
         </div>
@@ -289,21 +898,22 @@
 </section>
 
 <!-- ===== CONTATO ===== -->
-<section class="section" id="contato">
+<section class="contato-section" id="contato">
     <div class="container">
-        <div class="section-title">
-            <h2>Fale Conosco</h2>
-        </div>
+        <h2>Fale Conosco</h2>
+        <div class="divider mb-4" style="width: 60px; height: 2px; background: var(--primary); margin: 0 auto;"></div>
 
-        <div style="max-width: 600px; margin: 0 auto; text-align: center;">
-            <p style="margin-bottom: 30px; color: #666; font-size: 16px;">
-                Tem dúvidas sobre nossos produtos ou precisa de ajuda para escolher a aliança perfeita?
-                Entre em contato com a nossa equipe!
-            </p>
+        <p>
+            Tem dúvidas sobre nossos produtos ou precisa de ajuda para escolher a aliança perfeita?
+            Entre em contato com a nossa equipe!
+        </p>
 
-            <a href="mailto:richardwilliam34.z45@gmail.com" class="btn">Enviar E-mail</a>
-            <a href="https://wa.me/551156415044" target="_blank" rel="noopener" class="btn btn-outline" style="margin-left: 10px;">
-                WhatsApp
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="mailto:richardwilliam34.z45@gmail.com" class="btn-gold">
+                <i class="bi bi-envelope me-2"></i> Enviar E-mail
+            </a>
+            <a href="https://wa.me/551156415044" target="_blank" rel="noopener" class="btn-outline-gold">
+                <i class="bi bi-whatsapp me-2"></i> WhatsApp
             </a>
         </div>
     </div>
@@ -312,39 +922,39 @@
 <!-- ===== FOOTER ===== -->
 <footer>
     <div class="container">
-        <div class="footer-grid">
+        <div class="row g-4">
 
-            <div class="footer-col">
-                <h4>Macchi</h4>
+            <div class="col-lg-3 col-md-6">
+                <h5>Macchi</h5>
                 <p>Alianças e joias exclusivas para eternizar os momentos mais importantes da sua vida.</p>
             </div>
 
-            <div class="footer-col">
-                <h4>Links Rápidos</h4>
-                <a href="index.html">Início</a>
-                <a href="sobre.html">Sobre Nós</a>
+            <div class="col-lg-3 col-md-6">
+                <h5>Links Rápidos</h5>
+                <a href="#inicio">Início</a>
+                <a href="#sobre">Sobre Nós</a>
                 <a href="#produtos">Produtos</a>
                 <a href="#localizacao">Localização</a>
             </div>
 
-            <div class="footer-col">
-                <h4>Políticas</h4>
-                <a href="politica-privacidade.html">Política de Privacidade</a>
-                <a href="termos-uso.html">Termos de Uso</a>
+            <div class="col-lg-3 col-md-6">
+                <h5>Políticas</h5>
+                <a href="#" data-bs-toggle="modal" data-bs-target="#modalPrivacidade">Política de Privacidade</a>
+                <a href="#" data-bs-toggle="modal" data-bs-target="#modalTermos">Termos de Uso</a>
             </div>
 
-            <div class="footer-col">
-                <h4>Contato</h4>
-                <div class="contact-item">
-                    <span>📍</span>
+            <div class="col-lg-3 col-md-6">
+                <h5>Contato</h5>
+                <div class="footer-contact-item">
+                    <i class="bi bi-geo-alt"></i>
                     <span>Rua James Watt, 142<br>Jardim Edith - São Paulo/SP</span>
                 </div>
-                <div class="contact-item">
-                    <span>📞</span>
+                <div class="footer-contact-item">
+                    <i class="bi bi-telephone"></i>
                     <span>(11) 5641-5044</span>
                 </div>
-                <div class="contact-item">
-                    <span>✉️</span>
+                <div class="footer-contact-item">
+                    <i class="bi bi-envelope"></i>
                     <span>richardwilliam34.z45@gmail.com</span>
                 </div>
             </div>
@@ -352,13 +962,176 @@
         </div>
 
         <div class="footer-bottom">
-            <p><strong>Alimac Artigos Para Presentes LTDA</strong> - CNPJ: 42.465.271/0001-62</p>
+            <p><strong>Alimac Artigos Para Presentes LTDA</strong> — CNPJ: 42.465.271/0001-62</p>
             <p>Data Situação Cadastral: 24/06/2021</p>
             <p>&copy; 2024 Macchi. Todos os direitos reservados.</p>
         </div>
     </div>
 </footer>
 
-<script src="js/script.js"></script>
+<!-- ===== MODAL POLÍTICA DE PRIVACIDADE ===== -->
+<div class="modal fade" id="modalPrivacidade" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header" style="background: var(--secondary); color: #fff;">
+                <h5 class="modal-title">Política de Privacidade</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Última atualização:</strong> Janeiro de 2024</p>
+
+                <h6 class="mt-3">1. Introdução</h6>
+                <p>A <strong>Alimac Artigos Para Presentes LTDA</strong> (CNPJ: 42.465.271/0001-62), nome fantasia <strong>Macchi</strong>, valoriza a sua privacidade e está comprometida com a proteção dos seus dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 - LGPD).</p>
+
+                <h6 class="mt-3">2. Informações que Coletamos</h6>
+                <ul>
+                    <li>Dados pessoais: nome, CPF, e-mail, telefone, endereço;</li>
+                    <li>Dados de pagamento: cartão de crédito, dados bancários para PIX;</li>
+                    <li>Dados de navegação: IP, navegador, páginas visitadas, cookies;</li>
+                    <li>Dados de comunicação e preferências de compra.</li>
+                </ul>
+
+                <h6 class="mt-3">3. Como Utilizamos suas Informações</h6>
+                <ul>
+                    <li>Processar e entregar pedidos;</li>
+                    <li>Gerenciar sua conta e histórico de compras;</li>
+                    <li>Enviar comunicações sobre pedidos e promoções;</li>
+                    <li>Melhorar produtos e experiência de navegação;</li>
+                    <li>Prevenir fraudes e cumprir obrigações legais.</li>
+                </ul>
+
+                <h6 class="mt-3">4. Compartilhamento de Dados</h6>
+                <p>A Macchi não vende, aluga ou comercializa seus dados. Compartilhamos apenas com parceiros de pagamento, transportadoras, fornecedores de tecnologia e autoridades legais quando exigido.</p>
+
+                <h6 class="mt-3">5. Cookies</h6>
+                <p>Utilizamos cookies para melhorar sua experiência, personalizar conteúdo e analisar tráfego. Você pode gerenciá-los nas configurações do navegador.</p>
+
+                <h6 class="mt-3">6. Segurança</h6>
+                <p>Adotamos criptografia SSL/TLS, controles de acesso restritos e monitoramento contínuo para proteger seus dados.</p>
+
+                <h6 class="mt-3">7. Seus Direitos (LGPD)</h6>
+                <p>Você pode confirmar, acessar, corrigir, anonimizar, bloquear ou eliminar seus dados, além de revogar consentimento. Contate-nos pelo e-mail: <a href="mailto:richardwilliam34.z45@gmail.com">richardwilliam34.z45@gmail.com</a>.</p>
+
+                <h6 class="mt-3">8. Contato</h6>
+                <p>
+                    <strong>E-mail:</strong> richardwilliam34.z45@gmail.com<br>
+                    <strong>Telefone:</strong> (11) 5641-5044<br>
+                    <strong>Endereço:</strong> Rua James Watt, 142 - Jardim Edith - São Paulo/SP - CEP 04576-050
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-product" data-bs-dismiss="modal">Fechar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== MODAL TERMOS DE USO ===== -->
+<div class="modal fade" id="modalTermos" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header" style="background: var(--secondary); color: #fff;">
+                <h5 class="modal-title">Termos de Uso</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Última atualização:</strong> Janeiro de 2024</p>
+
+                <h6 class="mt-3">1. Aceitação dos Termos</h6>
+                <p>Ao acessar e utilizar o site da <strong>Macchi</strong>, de propriedade da <strong>Alimac Artigos Para Presentes LTDA</strong> (CNPJ: 42.465.271/0001-62), você declara ter lido, compreendido e aceito integralmente estes Termos de Uso.</p>
+
+                <h6 class="mt-3">2. Uso do Site</h6>
+                <ul>
+                    <li>Utilizar o site apenas para fins lícitos;</li>
+                    <li>Não violar direitos de propriedade intelectual;</li>
+                    <li>Não inserir informações falsas;</li>
+                    <li>Não comprometer a segurança ou funcionamento do site.</li>
+                </ul>
+
+                <h6 class="mt-3">3. Produtos e Preços</h6>
+                <p>Preços estão sujeitos a alterações sem aviso prévio. Imagens podem variar conforme dispositivo. Promoções são válidas por tempo limitado ou enquanto durarem os estoques.</p>
+
+                <h6 class="mt-3">4. Pedidos e Pagamentos</h6>
+                <p>Aceitamos cartão de crédito (com parcelamento), PIX (com desconto) e boleto bancário. O pedido será processado após confirmação do pagamento.</p>
+
+                <h6 class="mt-3">5. Entrega e Frete</h6>
+                <p>Prazos e valores são informados no momento da compra. Não nos responsabilizamos por atrasos causados por fatores externos ou dados incorretos fornecidos pelo cliente.</p>
+
+                <h6 class="mt-3">6. Trocas e Devoluções</h6>
+                <p>Conforme o Código de Defesa do Consumidor: 7 dias para arrependimento, 90 dias para defeitos de fabricação e 30 dias para trocas por tamanho. Produto deve estar em embalagem original.</p>
+
+                <h6 class="mt-3">7. Propriedade Intelectual</h6>
+                <p>Todo o conteúdo do site (textos, imagens, logotipos, marcas) é de propriedade exclusiva da Macchi, sendo proibida a reprodução sem autorização.</p>
+
+                <h6 class="mt-3">8. Legislação Aplicável</h6>
+                <p>Estes termos são regidos pelas leis brasileiras. Fica eleito o foro da Comarca de São Paulo/SP para resolução de controvérsias.</p>
+
+                <h6 class="mt-3">9. Contato</h6>
+                <p>
+                    <strong>E-mail:</strong> richardwilliam34.z45@gmail.com<br>
+                    <strong>Telefone:</strong> (11) 5641-5044<br>
+                    <strong>Endereço:</strong> Rua James Watt, 142 - Jardim Edith - São Paulo/SP - CEP 04576-050
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-product" data-bs-dismiss="modal">Fechar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Fecha o menu mobile ao clicar em um link
+    document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            const nav = document.querySelector('#menuPrincipal');
+            if (nav.classList.contains('show')) {
+                new bootstrap.Collapse(nav).hide();
+            }
+        });
+    });
+
+    // Destaca o link ativo conforme o scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 120;
+            if (window.scrollY >= sectionTop) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // Animação de fade-in ao scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.product-card, .category-card').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+</script>
+
 </body>
 </html>
